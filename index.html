@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classificador de Nível de Herói</title>
+  </head>
+  <body>
+    <script>
+      // Função para classificar o nível do herói
+      function classificarNivelHeroi(nome, experiencia) {
+        let nivel;
+
+        if (experiencia < 10) {
+          nivel = "Ferro";
+        } else if (experiencia >= 11 && experiencia <= 20) {
+          nivel = "Bronze";
+        } else if (experiencia >= 21 && experiencia <= 50) {
+          nivel = "Prata";
+        } else if (experiencia >= 51 && experiencia <= 70) {
+          nivel = "Ouro";
+        } else if (experiencia >= 71 && experiencia <= 80) {
+          nivel = "Platina";
+        } else if (experiencia >= 81 && experiencia <= 90) {
+          nivel = "Ascendente";
+        } else if (experiencia >= 91 && experiencia <= 100) {
+          nivel = "Imortal";
+        } else {
+          nivel = "Radiante";
+        }
+
+        return nivel;
+      }
+
+      // Laço para permitir múltiplas entradas
+      while (true) {
+        // Entrada do usuário
+        const nome = prompt(
+          "Digite o nome do herói (ou 'sair' para encerrar):"
+        );
+        if (nome.toLowerCase() === "sair") {
+          break;
+        }
+
+        const experiencia = parseInt(
+          prompt("Digite a quantidade de experiência (XP) do herói:")
+        );
+
+        // Classificação do nível
+        const nivel = classificarNivelHeroi(nome, experiencia);
+
+        // Saída
+        alert(`O Herói de nome ${nome} está no nível de ${nivel}.`);
+      }
+    </script>
+  </body>
+</html>
